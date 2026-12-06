@@ -1,0 +1,26 @@
+/* AURAVIZ-152: alvos de toque ≥ 44 px e texto ≥ 12 px (medido por auditoria no navegador). */
+.tabbar a, .product-shell .tabbar a { font-size: 12px; }
+.pill, .eyebrow, .week-dot .lbl, .lbl { font-size: 12px; }
+.hub-week { display: inline-flex; align-items: center; min-height: 44px; }
+.seg > * { min-height: 44px; }
+.num { min-height: 44px; }
+.lib-chip { min-height: 44px; display: inline-flex; align-items: center; }
+.switch-row { min-height: 44px; }
+label.switch-row, label:has(> input[type=checkbox]) { min-height: 44px; display: flex; align-items: center; }
+a[href*="nhs"], .source-link, .pelvic-source a { display: inline-flex; align-items: center; min-height: 44px; }
+.session-detail-screen > a { display: inline-flex; align-items: center; min-height: 44px; }
+.welcome .wordmark, .welcome-phone-top .wordmark { min-height: 44px; }
+.welcome-no-account, .welcome-demo-label { font-size: 12px; }
+.welcome-phone-tabs button { min-height: 44px; font-size: 12px; padding-inline: 4px; }
+.welcome-phone-tabs { gap: 12px; }
+.welcome-preview-caption, .welcome-preview-caption span { font-size: 12px; }
+.credit-link { display: flex; align-items: center; min-height: 44px; }
+.routine-page li:has(> input[type=checkbox]), .routine-page label:has(> input[type=checkbox]) { min-height: 44px; display: flex; align-items: center; gap: 10px; }
+input[type=checkbox]:not(.switch) { width: 22px; height: 22px; margin: 11px; }
+.day-switch-label { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+.day-switch-label input { min-height: 44px; min-width: 44px; }
+.training-player .set-cell, .training-player .check-btn { min-height: 44px; }
+.training-player .check-btn { min-width: 44px; }
+.btn, .btn-sm, .training-player .btn { min-height: 44px; }
+.training-player .player-head .player-options { width: 44px; min-height: 44px; }
+.tabbar a { min-width: 0; padding-inline: 2px; letter-spacing: -0.02em; }

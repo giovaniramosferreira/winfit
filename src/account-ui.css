@@ -59,3 +59,16 @@
 @media(max-width:360px) { .account-screen .card { padding:18px; }.progress-screen .stat { padding:16px 12px; }.progress-screen .stat .v { font-size:25px; }.progress-screen .list-item { gap:8px; }.progress-screen .list-item>.mono { max-width:85px; }.account-screen .screen-title { overflow-wrap:anywhere; } }
 /* Native file controls otherwise keep a desktop intrinsic width at 320px. */
 .profile-screen input[type="file"] { width:100%; min-width:0; max-width:100%; }
+
+
+/* AURAVIZ-150: detalhe da sessão — nome, resumo e indicador em colunas próprias */
+.session-detail-screen summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:72px}
+.session-detail-screen summary::-webkit-details-marker{display:none}
+.session-row-text{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.session-row-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.session-row-meta{display:block}
+.session-row-toggle{flex:0 0 44px;width:44px;height:44px;margin-left:auto;display:grid;place-items:center}
+.session-row-toggle::before{content:'+';font-size:22px;line-height:1;color:var(--text-dim)}
+.session-detail-screen details[open] .session-row-toggle::before{content:'−'}
+.session-row-link{display:inline-flex;align-items:center;min-height:44px}
+.session-detail-screen details > summary::after{content:none}

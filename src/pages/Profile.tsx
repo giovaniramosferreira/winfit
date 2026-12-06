@@ -126,9 +126,9 @@ export default function Profile() {
       <details className="card more-card" style={{ marginTop: 12 }}>
         <summary>Sobre o WinFit</summary>
         <p className="small muted" style={{ marginTop: 6 }}>O WinFit não substitui avaliação médica ou de um profissional de educação física. Sentiu dor persistente? Procure ajuda.</p>
-        <p className="small muted" style={{ marginTop: 8 }}>
-          Interface e ícones adaptados do <a href="https://www.figma.com/community/file/1091263687486055207/free-fitness-app-ui-kit" target="_blank" rel="noreferrer">Pump House / Free Fitness App UI Kit, por Figma Pro</a>, sob <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.
-        </p>
+        <p className="small muted" style={{ marginTop: 8 }}>Interface e ícones adaptados de:</p>
+        <a className="credit-link" href="https://www.figma.com/community/file/1091263687486055207/free-fitness-app-ui-kit" target="_blank" rel="noreferrer">Pump House / Free Fitness App UI Kit, por Figma Pro</a>
+        <a className="credit-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Licença CC BY 4.0</a>
       </details>
 
       {adjust && (
