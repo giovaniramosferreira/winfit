@@ -93,11 +93,11 @@ export function suggestFor(planEx: PlanExercise, exercise: Exercise, sessions: S
   }
 
   if (policy === 'linear' && allHitFloor && maxWeight > 0) {
-    const next = round25(maxWeight + exercise.minIncrementKg)
+    const next = roundLoad(maxWeight + exercise.minIncrementKg)
     return { ...base, weight: next, targetReps: planEx.repMin, note: `Progressão linear: você fez todas as séries com ${fmtKg(maxWeight)}. Sobe para ${fmtKg(next)}.`, isIncrease: true }
   }
   if (policy === 'double' && allTopped && maxWeight > 0) {
-    const next = round25(maxWeight + exercise.minIncrementKg)
+    const next = roundLoad(maxWeight + exercise.minIncrementKg)
     return { ...base, weight: next, targetReps: planEx.repMin, note: `Você fechou ${planEx.sets}×${planEx.repMax} com ${fmtKg(maxWeight)}. Sobe para ${fmtKg(next)}.`, isIncrease: true }
   }
   if (policy === 'reps' && allTopped && maxWeight > 0) {
@@ -139,8 +139,18 @@ export function round25(x: number): number {
   return Math.round(x / 2.5) * 2.5
 }
 
+/** Menor fração de carga registrável: cobre anilhas de 0,5 e 1,25 kg (17,5 / 18,75 / 22,5 kg). */
+export const LOAD_STEP_KG = 0.25
+
+/** Normaliza uma carga para múltiplos de 0,25 kg (exatos em ponto flutuante); nunca negativa. */
+export function roundLoad(kg: number): number {
+  if (!Number.isFinite(kg) || kg <= 0) return 0
+  return Math.round(kg / LOAD_STEP_KG) * LOAD_STEP_KG
+}
+
 export function fmtKg(x: number): string {
-  return `${x % 1 === 0 ? x : x.toFixed(1).replace('.', ',')} kg`
+  const value = Number.isInteger(x) ? String(x) : String(Math.round(x * 100) / 100).replace('.', ',')
+  return `${value} kg`
 }
 
 export function volumeOf(logs: SetLog[]): number {

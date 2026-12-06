@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useStore } from '../lib/store'
 import { byId } from '../data/exercises'
-import { lastPerformance, suggestFor, fmtKg, POLICY_LABEL } from '../lib/progression'
+import { lastPerformance, suggestFor, fmtKg, roundLoad, LOAD_STEP_KG, POLICY_LABEL } from '../lib/progression'
 import { policyFor } from '../lib/progressionPolicyStore'
 import { suggestDeload } from '../lib/deload'
 import { equivalentsFor } from '../lib/generator'
@@ -115,7 +115,7 @@ export default function Player() {
       setEditor({ weight: 0, reps: defaultReps() })
       return
     }
-    const log = logSet(idx, Math.round(defaultWeight()), isTimed ? defaultReps() : Math.min(30, Math.max(0, Math.round(defaultReps()))))
+    const log = logSet(idx, roundLoad(defaultWeight()), isTimed ? defaultReps() : Math.min(30, Math.max(0, Math.round(defaultReps()))))
     vibrate(30)
     if (log?.isPR) {
       setPrFlash(`Novo recorde: ${fmtKg(log.weight)}.`)
@@ -125,7 +125,7 @@ export default function Player() {
 
   const confirmEditor = () => {
     if (!editor) return
-    const weight = Math.round(editor.weight)
+    const weight = roundLoad(editor.weight)
     const reps = isTimed ? editor.reps : Math.min(30, Math.max(0, Math.round(editor.reps)))
     if (editor.logId) {
       editSet(editor.logId, weight, reps)
@@ -260,7 +260,7 @@ export default function Player() {
           <form onSubmit={(e) => { e.preventDefault(); confirmEditor() }}>
             <h2 id="set-editor-title">{editor.logId ? 'Editar série' : `Série ${nextSetNumber}`}</h2>
             {exercise.loadType === 'external' && (
-              <NumberDial label="Carga (kg)" value={editor.weight} min={0} integer max={maximumInputLoad(exercise, [...sessions.flatMap(s => s.logs.filter(l => l.exerciseId === exercise.id).map(l => l.weight)), ...logsHere.map(l => l.weight), suggestion.weight ?? 0])}
+              <NumberDial label="Carga (kg)" value={editor.weight} min={0} step={LOAD_STEP_KG} max={maximumInputLoad(exercise, [...sessions.flatMap(s => s.logs.filter(l => l.exerciseId === exercise.id).map(l => l.weight)), ...logsHere.map(l => l.weight), suggestion.weight ?? 0])}
                 onChange={(weight) => setEditor((current) => current ? { ...current, weight } : null)} />
             )}
             <NumberDial hint={exercise.loadType !== 'external'} label={isTimed ? 'Segundos' : 'Repetições'} value={editor.reps} min={isTimed ? 1 : 0} max={isTimed ? undefined : 30} integer

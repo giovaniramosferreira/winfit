@@ -68,7 +68,7 @@ async function runTests() {
   // 5. Testar comando custom_log (peso e reps específicos pelo relógio)
   const res2 = useStore.getState().executeWatchCommand({
     action: 'custom_log',
-    weight: 42.5,
+    weight: 18.75,
     reps: 12,
   })
   console.log(`✓ Executado custom_log: "${res2.message}"`)
@@ -76,7 +76,7 @@ async function runTests() {
 
   const sessionAfterLog2 = useStore.getState().activeSession!
   const lastLog = sessionAfterLog2.logs[sessionAfterLog2.logs.length - 1]
-  if (lastLog.weight !== 42.5 || lastLog.reps !== 12) {
+  if (lastLog.weight !== 18.75 || lastLog.reps !== 12 || !res2.message.includes('18,75 kg')) {
     throw new Error(`Log customizado com valores incorretos: ${lastLog.weight}kg x ${lastLog.reps}`)
   }
 
