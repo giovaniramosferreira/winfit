@@ -10,6 +10,7 @@ import './wellness-ui.css'
 import './account-ui.css'
 import './revamp.css'
 import './design/components.css'
+import './a11y.css'
 
 // HashRouter: funciona em qualquer hosting estático sem config de rewrite — custo zero de infra.
 ReactDOM.createRoot(document.getElementById('root')!).render(

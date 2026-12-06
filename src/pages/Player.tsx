@@ -216,25 +216,25 @@ export default function Player() {
                 <span className="prev num">{prevSet ? bodyweight ? `${prevSet.reps} ${unit}` : `${prevSet.weight > 0 ? prevSet.weight : '—'}×${prevSet.reps}` : '—'}</span>
                 {log ? (
                   <>
-                    {!bodyweight && <button className="set-cell done num" onClick={() => setEditor({ weight: log.weight, reps: log.reps, logId: log.id })}>
+                    {!bodyweight && <button className="set-cell done num" aria-label={`Editar carga da série ${i + 1}`} onClick={() => setEditor({ weight: log.weight, reps: log.reps, logId: log.id })}>
                       {log.weight > 0 ? log.weight : '—'}
                     </button>}
-                    <button className="set-cell done num" onClick={() => setEditor({ weight: log.weight, reps: log.reps, logId: log.id })}>
+                    <button className="set-cell done num" aria-label={`Editar repetições da série ${i + 1}`} onClick={() => setEditor({ weight: log.weight, reps: log.reps, logId: log.id })}>
                       {log.reps}
                     </button>
-                    <span className="check-btn done">✓</span>
+                    <span className="check-btn done" role="img" aria-label={`Série ${i + 1} concluída`}>✓</span>
                   </>
                 ) : (
                   <>
-                    {!bodyweight && <button className="set-cell num" disabled={!isNext}
+                    {!bodyweight && <button className="set-cell num" disabled={!isNext} aria-label={`Carga da série ${i + 1}`}
                       onClick={() => setEditor({ weight: defaultWeight(), reps: defaultReps() })}>
                       {isNext && exercise.loadType === 'external' ? (defaultWeight() || <span className="set-placeholder">kg</span>) : isNext ? '—' : ''}
                     </button>}
-                    <button className="set-cell num" disabled={!isNext}
+                    <button className="set-cell num" disabled={!isNext} aria-label={`Repetições da série ${i + 1}`}
                       onClick={() => setEditor({ weight: defaultWeight(), reps: defaultReps() })}>
                       {isNext ? defaultReps() : ''}
                     </button>
-                    <button className="check-btn" disabled={!isNext} onClick={quickLog}>✓</button>
+                    <button className="check-btn" disabled={!isNext} aria-label={`Concluir série ${i + 1}`} onClick={quickLog}>✓</button>
                   </>
                 )}
               </div>
