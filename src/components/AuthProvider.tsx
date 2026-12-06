@@ -5,7 +5,9 @@ import { applicationSnapshot, applyApplicationBackup, downloadBackup, mergeAppli
 import type { CloudRecord } from '../lib/cloudTransport'
 import { nutritionStore } from '../lib/nutritionStore'
 import { usePelvicStore } from '../lib/pelvicStore'
+import { useCircuitStore } from '../lib/circuitStore'
 import { useRoutineStore } from '../lib/routineStore'
+import { confirmDialog } from './ui'
 
 type Status = 'local' | 'checking' | 'review' | 'pending' | 'synced' | 'error'
 type Review = { remote: CloudRecord; includeModules: boolean }
@@ -26,9 +28,9 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   const busy = useRef(false)
   const failure = (err: unknown) => { setError(err instanceof Error ? err.message : 'Falha de sincronização.'); setStatus('error') }
   const markOwner = (s: AuthSession) => localStorage.setItem('winfit-data-owner', s.user!.id)
-  const confirmOwner = (s: AuthSession) => {
+  const confirmOwner = async (s: AuthSession) => {
     const owner = localStorage.getItem('winfit-data-owner')
-    return !owner || owner === s.user!.id || window.confirm('Estes dados locais pertencem a outra conta. Você quer transferi-los para a conta atual? Exporte uma cópia antes se não tiver certeza.')
+    return !owner || owner === s.user!.id || confirmDialog({ title: 'Transferir os dados locais para esta conta?', message: 'Estes dados pertencem a outra conta. Exporte uma cópia antes se não tiver certeza.', confirmLabel: 'Transferir' })
   }
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
         const local = applicationSnapshot()
         const hasLocal = local.profile || local.sessions.length || local.activeSession || local.modules?.nutrition?.meals.length ||
           local.modules?.nutrition?.goals.length || local.modules?.nutrition?.deleted.length || local.modules?.pelvic?.history.length ||
-          local.modules?.pelvic?.active || localStorage.getItem('winfit-routine-v1')
+          local.modules?.pelvic?.active || local.modules?.circuit?.history.length || local.modules?.circuit?.active || localStorage.getItem('winfit-routine-v1')
         const owner = localStorage.getItem('winfit-data-owner')
         if (!hasLocal && (!owner || owner === next.user!.id)) {
           applyApplicationBackup(parsed, parsed); markOwner(next); setStatus('synced')
@@ -59,13 +61,13 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const changed = () => setStatus((current) => current === 'synced' ? 'pending' : current)
-    const subscriptions = [useStore.subscribe(changed), nutritionStore.subscribe(changed), usePelvicStore.subscribe(changed), useRoutineStore.subscribe(changed)]
+    const subscriptions = [useStore.subscribe(changed), nutritionStore.subscribe(changed), usePelvicStore.subscribe(changed), useCircuitStore.subscribe(changed), useRoutineStore.subscribe(changed)]
     return () => subscriptions.forEach((unsubscribe) => unsubscribe())
   }, [])
 
   const syncNow = async (includeModules = false) => {
     if (!session?.user || busy.current) return
-    if (!confirmOwner(session)) { setStatus('pending'); return }
+    if (!(await confirmOwner(session))) { setStatus('pending'); return }
     const run = epoch.current; busy.current = true; setStatus('checking'); setError('')
     try {
       const local = applicationSnapshot(includeModules)
@@ -79,7 +81,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   }
   const resolve = async (includeModules = review?.includeModules ?? false) => {
     if (!session?.user || !review || busy.current) return
-    if (!confirmOwner(session)) return
+    if (!(await confirmOwner(session))) return
     const run = epoch.current; busy.current = true; setStatus('checking'); setError('')
     try {
       const remote = parseApplicationBackup(review.remote.data)
