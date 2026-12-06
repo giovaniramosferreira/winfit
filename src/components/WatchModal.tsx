@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../lib/store'
 import Switch from './Switch'
 import { privacy, usePrivacy } from '../lib/privacy'
@@ -31,6 +31,24 @@ export default function WatchModal({
   const [tempRelay, setTempRelay] = useState(getRelayUrl())
   const [relayError, setRelayError] = useState('')
 
+  const modalRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null
+    modalRef.current?.querySelector<HTMLElement>('button')?.focus()
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeRef.current()
+      if (event.key === 'Tab') {
+        const elements = [...(modalRef.current?.querySelectorAll<HTMLElement>('button, input, select, textarea, a[href], summary, [tabindex="0"]') ?? [])].filter(el => el.getClientRects().length > 0 && !el.hasAttribute('disabled') && el.getAttribute('tabindex') !== '-1')
+        const first = elements[0], last = elements[elements.length - 1]
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
+      }
+    }
+    document.addEventListener('keydown', keydown)
+    return () => { document.removeEventListener('keydown', keydown); previous?.focus() }
+  }, [])
   const endpoints = getShortcutEndpoints(watchToken)
 
   const copyToClipboard = (text: string, label: string) => {
@@ -73,13 +91,14 @@ export default function WatchModal({
   return (
     <div className="modal-back" onClick={onClose}>
       <div
-        className="modal"
+        className="modal watch-modal"
+        ref={modalRef} role="dialog" aria-modal="true" aria-labelledby="watch-title"
         onClick={(e) => e.stopPropagation()}
         style={{ maxHeight: '90vh', overflowY: 'auto' }}
       >
         <div className="between">
-          <h2>Apple Watch</h2>
-          <button className="btn-quiet" onClick={onClose} style={{ minHeight: 32, fontSize: 18 }}>
+          <h2 id="watch-title">Conectar Apple Watch</h2>
+          <button aria-label="Fechar configuração do Apple Watch" className="btn-quiet" onClick={onClose} style={{ minHeight: 44, minWidth: 44, fontSize: 18 }}>
             ✕
           </button>
         </div>
@@ -97,7 +116,7 @@ export default function WatchModal({
           </details>
         </section>
 
-        {/* Card Principal: 1-Click Install */}
+        {/* Instalação separada da autorização de envio */}
         <div
           className="card"
           style={{
@@ -108,6 +127,7 @@ export default function WatchModal({
             borderRadius: 'var(--radius)',
           }}
         >
+          <h3>2 · Adicionar o atalho</h3>
           <button
             className="btn btn-primary"
             style={{
@@ -138,7 +158,7 @@ export default function WatchModal({
             <div className="row" style={{ alignItems: 'flex-start', gap: 10 }}>
               <span className="step-n">3</span>
               <p className="tiny muted" style={{ margin: 0, lineHeight: 1.4 }}>
-                O atalho <b>WinFit</b> aparece no relógio.
+                Após adicionar, confira se o atalho <b>WinFit</b> aparece no app Atalhos do relógio.
               </p>
             </div>
           </div>
@@ -148,7 +168,7 @@ export default function WatchModal({
         <div className="card" style={{ marginTop: 12, padding: '12px 14px' }}>
           <div className="between">
             <span className="tiny muted">Código de pareamento</span>
-            <button className="tiny accent-text" onClick={() => setEditingToken(!editingToken)}>
+            <button className="btn btn-quiet btn-sm" onClick={() => setEditingToken(!editingToken)}>
               {editingToken ? 'Cancelar' : 'Alterar'}
             </button>
           </div>
@@ -160,7 +180,7 @@ export default function WatchModal({
               </span>
               <button
                 className="btn btn-ghost btn-sm"
-                style={{ padding: '4px 10px', minHeight: 30, fontSize: 12 }}
+                style={{ padding: '4px 10px', minHeight: 44, fontSize: 12 }}
                 onClick={() => copyToClipboard(watchToken, 'token')}
               >
                 {copied === 'token' ? '✓ Copiado' : 'Copiar'}
@@ -186,11 +206,11 @@ export default function WatchModal({
         {/* Menu Avançado / Manual (Colapsado por padrão) */}
         <div style={{ marginTop: 14, textAlign: 'center' }}>
           <button
-            className="tiny faint"
+            className="btn btn-quiet btn-sm"
             onClick={() => setShowAdvanced(!showAdvanced)}
             style={{ textDecoration: 'underline' }}
           >
-            {showAdvanced ? 'Ocultar opções avançadas' : 'Opções manuais e URLs'}
+            {showAdvanced ? 'Ocultar opções avançadas' : 'Configuração avançada'}
           </button>
         </div>
 
@@ -203,7 +223,7 @@ export default function WatchModal({
               </div>
               <button
                 className="btn btn-ghost btn-sm"
-                style={{ marginTop: 6, width: '100%', minHeight: 28, fontSize: 11 }}
+                style={{ marginTop: 6, width: '100%', minHeight: 44, fontSize: 12 }}
                 onClick={() => copyToClipboard(endpoints.quickLog, 'quickLog')}
               >
                 {copied === 'quickLog' ? '✓ Copiado' : 'Copiar URL'}
@@ -217,7 +237,7 @@ export default function WatchModal({
               </div>
               <button
                 className="btn btn-ghost btn-sm"
-                style={{ marginTop: 6, width: '100%', minHeight: 28, fontSize: 11 }}
+                style={{ marginTop: 6, width: '100%', minHeight: 44, fontSize: 12 }}
                 onClick={() => copyToClipboard(endpoints.addRest, 'addRest')}
               >
                 {copied === 'addRest' ? '✓ Copiado' : 'Copiar URL'}
