@@ -5,7 +5,7 @@ import type {
   WatchCommand, WatchStatusPayload,
 } from '../types'
 import { canPerform, generatePlan, sanitizeEquipmentFreePlan } from './generator'
-import { checkPR, suggestFor } from './progression'
+import { checkPR, fmtKg, roundLoad, suggestFor } from './progression'
 import { policyFor } from './progressionPolicyStore'
 import { byId } from '../data/exercises'
 import { homeWorkout, isEquipmentFree } from './homeWorkout'
@@ -472,19 +472,19 @@ export const useStore = create<WinfitState>()(
             beep()
             return {
               ok: true,
-              message: `Série ${logsHere.length + 1} de ${sx.sets} registrada: ${weight > 0 ? weight + 'kg' : 'peso corporal'} × ${reps} ${isTimed ? 's' : 'reps'}.`,
+              message: `Série ${logsHere.length + 1} de ${sx.sets} registrada: ${weight > 0 ? fmtKg(weight) : 'peso corporal'} × ${reps} ${isTimed ? 's' : 'reps'}.`,
               restSec: sx.restSec,
             }
           }
           case 'custom_log': {
-            const weight = cmd.weight !== undefined ? cmd.weight : defaultWeight()
+            const weight = cmd.weight !== undefined ? roundLoad(cmd.weight) : defaultWeight()
             const reps = cmd.reps !== undefined ? cmd.reps : defaultReps()
             logSet(idx, weight, reps)
             vibrate(50)
             beep()
             return {
               ok: true,
-              message: `Série ${logsHere.length + 1} de ${sx.sets} registrada: ${weight > 0 ? weight + 'kg' : 'peso corporal'} × ${reps} ${isTimed ? 's' : 'reps'}.`,
+              message: `Série ${logsHere.length + 1} de ${sx.sets} registrada: ${weight > 0 ? fmtKg(weight) : 'peso corporal'} × ${reps} ${isTimed ? 's' : 'reps'}.`,
               restSec: sx.restSec,
             }
           }

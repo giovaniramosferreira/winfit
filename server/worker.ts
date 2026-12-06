@@ -13,6 +13,11 @@
  * - GET  /status/:token           -> Apple Watch / Siri lê o estado atual
  */
 
+/** Aceita vírgula decimal do PT-BR ("17,5") vinda do Atalho do relógio. */
+function parseLoad(value: unknown): number {
+  return Number(String(value).trim().replace(',', '.'))
+}
+
 interface ClientStream {
   id: string
   writer: WritableStreamDefaultWriter<Uint8Array>
@@ -217,16 +222,16 @@ export default {
         try {
           const body = (await request.json()) as Record<string, unknown>
           action = String(body.action || 'quick_log')
-          if (body.weight !== undefined && body.weight !== null) weight = Number(body.weight)
+          if (body.weight !== undefined && body.weight !== null) weight = parseLoad(body.weight)
           if (body.reps !== undefined && body.reps !== null) reps = Number(body.reps)
         } catch {
           action = url.searchParams.get('action') || 'quick_log'
-          if (url.searchParams.has('weight')) weight = Number(url.searchParams.get('weight'))
+          if (url.searchParams.has('weight')) weight = parseLoad(url.searchParams.get('weight'))
           if (url.searchParams.has('reps')) reps = Number(url.searchParams.get('reps'))
         }
       } else {
         action = url.searchParams.get('action') || 'quick_log'
-        if (url.searchParams.has('weight')) weight = Number(url.searchParams.get('weight'))
+        if (url.searchParams.has('weight')) weight = parseLoad(url.searchParams.get('weight'))
         if (url.searchParams.has('reps')) reps = Number(url.searchParams.get('reps'))
       }
 

@@ -8,11 +8,13 @@ interface Props {
   max?: number
   min: number
   integer?: boolean
+  /** Grade de valores (ex.: 0.25 kg). Setas avançam um passo; Shift avança dez. */
+  step?: number
   onChange: (value: number) => void
   hint?: boolean
 }
 
-export default function NumberDial({ label, value, min, max = Infinity, integer = false, onChange, hint = true }: Props) {
+export default function NumberDial({ label, value, min, max = Infinity, integer = false, step: grid, onChange, hint = true }: Props) {
   const id = useId()
   const [draft, setDraft] = useState(String(value))
   const typing = useRef(false)
@@ -20,9 +22,9 @@ export default function NumberDial({ label, value, min, max = Infinity, integer 
     if (!typing.current) setDraft(String(value))
   }, [value])
   const drag = useRef<{ id: number; x: number; time: number; raw: number } | null>(null)
-  const step = integer ? 1 : 0.1
+  const step = integer ? 1 : grid ?? 0.1
   const update = (raw: number) => {
-    const next = dialValue(raw, min, integer, max)
+    const next = dialValue(raw, min, integer, max, grid)
     if (next !== null) onChange(next)
   }
   const move = (event: PointerEvent<HTMLDivElement>) => {
@@ -49,12 +51,12 @@ export default function NumberDial({ label, value, min, max = Infinity, integer 
     <div className="number-dial">
       <label className="field" htmlFor={id}>{label}</label>
       <input id={id} className="dial-value num" type="number" inputMode={integer ? 'numeric' : 'decimal'}
-        min={min} max={Number.isFinite(max) ? max : undefined} step={integer ? 1 : 'any'} required value={draft}
+        min={min} max={Number.isFinite(max) ? max : undefined} step={integer ? 1 : grid ?? 'any'} required value={draft}
         onFocus={() => { typing.current = true }}
         onBlur={(event) => {
           typing.current = false
           if (event.target.value !== '') {
-            const normalized = dialValue(event.target.valueAsNumber, min, integer, max)
+            const normalized = dialValue(event.target.valueAsNumber, min, integer, max, grid)
             if (normalized !== null) setDraft(String(normalized))
           }
         }}
