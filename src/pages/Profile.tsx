@@ -63,7 +63,7 @@ export default function Profile() {
 
   return (
     <div className="page product-shell account-screen profile-screen fade-in">
-      <PageTop title="Perfil" back={false} />
+      <PageTop title="Perfil" back="/more" />
       {needRefresh && <div className="note" role="status" style={{ marginBottom: 12 }}>
         <b>Nova versão pronta.</b>
         <button className="btn btn-primary btn-sm" style={{ display: 'block', marginTop: 10 }} onClick={update}>Atualizar agora</button>

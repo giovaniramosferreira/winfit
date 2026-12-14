@@ -161,7 +161,10 @@ export default function Player() {
           <span className="small muted num" role="status">Exercício {idx + 1} de {session.exercises.length} · {doneSets}/{totalSets} séries</span>
           <button className="btn btn-ghost btn-sm player-options" aria-label="Opções do treino" onClick={() => setMenuOpen(true)}>⋯</button>
         </div>
-        <div className="player-progress"><div style={{ width: `${(doneSets / Math.max(totalSets, 1)) * 100}%` }} /></div>
+        <div className="player-progress wf-segments" aria-hidden="true">{session.exercises.map((e, i) => {
+          const logged = session.logs.filter(l => l.planExerciseId === e.planExerciseId).length
+          return <i key={e.planExerciseId} className={i === idx ? 'on' : undefined}><b style={{ width: `${e.skipped ? 100 : Math.min(100, logged / Math.max(e.sets, 1) * 100)}%` }} /></i>
+        })}</div>
 
       </header>
 
@@ -374,7 +377,7 @@ function RestTimer() {
   return (
     <div className="timer-bar" role="timer" aria-label={`Descanso: ${remaining} segundos`}>
       <span className="t num">{fmtClock(remaining)}</span>
-      <span className="grow small muted">descanso</span>
+      <span className="grow small muted">Descanso</span>
       <span className="timer-progress" aria-hidden="true"><span style={{ width: `${Math.max(0, Math.min(100, remaining / timer.totalSec * 100))}%` }} /></span>
       <button className="btn btn-ghost btn-sm" onClick={() => startTimer(remaining + 30)}>+30s</button>
       <button className="btn btn-ghost btn-sm" onClick={clearTimer}>Pular</button>

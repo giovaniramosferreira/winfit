@@ -11,6 +11,7 @@ import type { TrainingProfile } from '../src/types'
 const { sessionModules, startTraining } = await import('../src/data/sessionModules')
 const { default: Training } = await import('../src/pages/Training')
 const { default: Home } = await import('../src/pages/Home')
+const { default: More } = await import('../src/pages/More')
 const profile: TrainingProfile = { goal:'health', experience:'none', currentState:'sometimes', location:'gym_full', equipment:['halteres','barra','banco','maquinas','polia','peso_corporal'], frequency:3, sessionTimeMin:30, limitations:[], biometrics:{}, version:1 }
 const plan = generatePlan(profile,'module-test')
 useStore.setState({ profile,plan,sessions:[],activeSession:null,prs:[],seed:'module-test' })
@@ -22,7 +23,10 @@ const render = (el: ReturnType<typeof createElement>) => {
 }
 assert.equal(sessionModules.length,4)
 const hub = render(createElement(Home))
-for (const path of ['/training','/calisthenics','/circuit','/pelvic','/nutrition','/routine','/assistant']) assert.ok(hub.includes(`href="${path}"`),path)
+for (const path of ['/training','/calisthenics','/circuit','/more']) assert.ok(hub.includes(`href="${path}"`),path)
+const more = render(createElement(More))
+for (const path of ['/library','/pelvic','/nutrition','/routine','/assistant','/tools','/profile']) assert.ok(more.includes(`href="${path}"`),`Mais: ${path}`)
+assert.ok(!hub.includes('href="/pelvic"'), 'Wellbeing lives in Mais, keeping Home to one decision')
 assert.match(hub,/Começar treino/, 'Home starts the next workout directly')
 assert.match(hub,/class="hub-train"/, 'Training modes lead the page')
 assert.equal((hub.match(/class="home-module-art /g) || []).length, 2, 'Gym and calisthenics keep their illustrations')

@@ -2,11 +2,10 @@ import { NavLink, useLocation } from 'react-router-dom'
 import Icon, { type IconName } from './Icon'
 
 const tabs: { to: string; label: string; icon: IconName; also?: string[] }[] = [
-  { to: '/home', label: 'Início', icon: 'home' },
+  { to: '/home', label: 'Hoje', icon: 'home' },
   { to: '/training', label: 'Treinar', icon: 'dumbbell', also: ['/calisthenics', '/circuit'] },
-  { to: '/progress', label: 'Progresso', icon: 'chart' },
-  { to: '/library', label: 'Exercícios', icon: 'book', also: ['/exercise'] },
-  { to: '/profile', label: 'Perfil', icon: 'user' },
+  { to: '/progress', label: 'Progresso', icon: 'chart', also: ['/session'] },
+  { to: '/more', label: 'Mais', icon: 'user', also: ['/library', '/exercise', '/profile', '/nutrition', '/routine', '/pelvic', '/assistant', '/tools'] },
 ]
 
 export default function TabBar() {

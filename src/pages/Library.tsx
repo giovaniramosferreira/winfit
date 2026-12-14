@@ -42,7 +42,7 @@ export default function Library() {
 
   return (
     <div className="page fade-in library-page">
-      <PageTop title="Exercícios" back={false} />
+      <PageTop title="Exercícios" back="/more" />
       <label className="lib-search">
         <span className="sr-only">Buscar exercício</span>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
