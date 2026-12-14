@@ -21,7 +21,7 @@ export default function StreakCard() {
         <p className="small muted">{open && info.streak > 0 ? 'Treine nesta semana para manter a sequência.' : `Melhor: ${info.best}.`} {info.freezes > 0 && `${info.freezes} ${info.freezes === 1 ? 'congelamento guardado' : 'congelamentos guardados'}.`}</p></div>
       <Link to="/progress" className="small">Ver</Link>
     </div>
-    {badge !== null && <p role="status" className="small accent-text">Marco de {badge} semanas! <button className="btn btn-quiet btn-sm" onClick={() => bodyStore.markStreakSeen(badge)}>Ok</button></p>}
+    {badge !== null && <div role="status" className="streak-badge"><span>Você bateu o marco de <b className="num">{badge}</b> semanas</span><button className="btn btn-quiet btn-sm" aria-label={`Fechar aviso do marco de ${badge} semanas`} onClick={() => bodyStore.markStreakSeen(badge)}>Fechar</button></div>}
     <details className="more"><summary>Como funciona</summary>
       <p className="small muted">Conta semanas com pelo menos um treino. A cada {FREEZE_EVERY} semanas você ganha um congelamento, que cobre uma semana perdida.</p>
       <label className="small">Regra<select value={body.streakRule} disabled={body.blocked} onChange={(e) => bodyStore.setStreakRule(e.target.value as StreakRule)} style={{ minHeight: 44, width: '100%' }}>

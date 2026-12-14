@@ -1,0 +1,68 @@
+/* WinFit — identidade Ultravioleta. Carrega por último: tipografia de marca, capas e acabamento.
+   Regras: um violeta por tela (ação e progresso), coral só para recorde, números em mono. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('../assets/fonts/archivo-latin-wdth-wght-normal.woff2') format('woff2');
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
+
+/* Títulos com a voz da marca: largo e pesado */
+.product-shell .page h1:not(.sr-only),
+.product-shell .train-title,
+.product-shell .hub-hero h1 {
+  font-family: var(--ds-font-display); font-stretch: 112%; font-weight: 800; letter-spacing: -.01em; line-height: 1.02;
+}
+.hub-brand, .welcome .wordmark { font-family: var(--ds-font-display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: .01em; }
+.hub-brand em, .welcome .wordmark em { font-style: normal; color: inherit; }
+
+/* Início: capa do treino */
+.product-shell .hub-hero { background: var(--ds-uv); color: var(--ds-on-brand); border-radius: 26px; }
+.product-shell .hub-hero h1, .hub-hero .hub-meta, .hub-week, .hub-week b, .hub-brand { color: var(--ds-stage-ink); }
+.product-shell .hub-hero h1 { font-size: 26px; text-transform: uppercase; }
+.product-shell .hub-cta { background: var(--ds-stage-ink); color: var(--ds-stage); box-shadow: none; font-weight: 650; }
+.product-shell .hub-cta:hover { background: var(--ds-stage-ink); }
+
+/* Barra do treino em andamento: opaca, nunca deixa o conteúdo atravessar */
+.product-shell .minibar {
+  background: var(--ds-surface-2); color: var(--ds-text); border: 1px solid var(--ds-brand);
+  box-shadow: var(--ds-shadow-md); font-size: 13px;
+}
+.product-shell .minibar .num { font-size: 12px; color: var(--ds-brand-deep); }
+.minibar .dot { background: var(--ds-heat); animation: wf-pulse 1.6s ease-in-out infinite; }
+
+/* Treinar: prévia do treino */
+.product-shell .wf-preview { padding: 0 !important; overflow: hidden; border: 1px solid var(--ds-line); }
+.wf-cover { background: var(--ds-uv); color: var(--ds-stage-ink); padding: 20px 20px 18px; position: relative; overflow: hidden; }
+.wf-cover::after { content: ''; position: absolute; right: -60px; top: -80px; width: 220px; height: 220px; border-radius: 50%; border: 36px solid #ffffff12; pointer-events: none; }
+.wf-cover-kicker { font-size: 13px; color: var(--ds-stage-ink); opacity: .82; margin: 0; }
+.product-shell .wf-cover .train-title { color: var(--ds-stage-ink); font-size: 32px !important; text-transform: uppercase; margin: 6px 0 16px; font-stretch: 118%; }
+.wf-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.wf-stats div { background: #0b0b0e33; border-radius: 14px; padding: 10px 12px; }
+.wf-stats dd { margin: 0; font: 600 22px/1.1 var(--ds-font-data); order: -1; }
+.wf-stats div { display: flex; flex-direction: column; }
+.wf-stats dt { font-size: 12px; opacity: .85; margin-top: 2px; }
+.wf-muscles { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 18px 2px; margin: 0; }
+.wf-muscles li { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--ds-surface-2); color: var(--ds-text-dim); }
+.wf-muscles li.hot { background: var(--ds-brand-soft); color: var(--ds-brand-deep); font-weight: 600; }
+.wf-preview .train-list { margin: 6px 18px 0; border-top: 0; }
+.wf-preview .train-list a { gap: 12px; padding: 11px 0; }
+.wf-preview .train-list .ex-thumb { border-radius: 12px; }
+.wf-preview .train-list li.is-done { opacity: .55; }
+.wf-load { flex: none; text-align: right; font: 600 15px/1.2 var(--ds-font-data); color: var(--ds-text); }
+.wf-load b { font: inherit; color: var(--ds-success); }
+.wf-load small { display: block; font: 500 12px/1.3 var(--ds-font-text); color: var(--ds-text-faint); margin-top: 2px; }
+.wf-load small.up { color: var(--ds-success); }
+.wf-load small.up::before { content: '↑ '; }
+.wf-preview .train-cta { margin: 14px 18px 0; width: calc(100% - 36px); }
+.wf-preview .btn-quiet { margin: 4px 18px 0; width: calc(100% - 36px); }
+.wf-preview > .note { margin: 14px 18px; }
+.wf-preview > :last-child { margin-bottom: 18px; }
+
+/* Recorde em coral, a única cor quente do app */
+.pr-flash { border-color: var(--ds-heat) !important; }
+.pr-flash, .pr-flash b { color: var(--ds-text); }
+
+/* Sequência: marco em coral, numa linha com o fechar ao lado */
+.streak-card .streak-badge { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 8px 8px 8px 12px; border-radius: 12px; background: var(--ds-surface-2); border: 1px solid var(--ds-heat); font-size: 14px; animation: wf-pop .45s var(--ds-ease) both; }
+.streak-card .streak-badge b { color: var(--ds-heat); }
+.streak-card .streak-badge .btn { min-height: 36px; }

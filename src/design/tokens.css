@@ -1,4 +1,4 @@
-/* WinFit — design system: tokens (fonte única).
+/* WinFit — design system: tokens (fonte única). Identidade Ultravioleta (dez/2026).
    Guia: docs/design-system.md · Vitrine: /design (somente em desenvolvimento).
    Namespace --ds-*. Claro por padrão; escuro por prefers-color-scheme ou [data-theme="dark"].
    As telas antigas ainda usam --bg/--accent etc.; a migração acontece por etapas (AURAVIZ-144). */
@@ -7,31 +7,42 @@
   color-scheme: light;
 
   /* Superfícies */
-  --ds-bg: #f6f3fa;
+  --ds-bg: #f4f3ef;
   --ds-surface: #ffffff;
-  --ds-surface-2: #eee7f6;
-  --ds-line: #e3daed;
-  --ds-line-strong: #b5a5ca;
+  --ds-surface-2: #ebe9e3;
+  --ds-line: #dedbd3;
+  --ds-line-strong: #a8a499;
 
   /* Texto (contraste mínimo 4,5:1 sobre --ds-bg e --ds-surface) */
-  --ds-text: #2b203c;
-  --ds-text-dim: #6a5e7b;
-  --ds-text-faint: #776b88;
+  --ds-text: #121216;
+  --ds-text-dim: #55555f;
+  --ds-text-faint: #61616b;
 
   /* Marca */
-  --ds-brand: #7450bd;
-  --ds-brand-deep: #5b3a9a;
-  --ds-brand-ink: #4f2f8f;
-  --ds-brand-soft: #eee6fa;
+  --ds-brand: #5b2be0;
+  --ds-brand-deep: #4a1fc4;
+  --ds-brand-ink: #3a179e;
+  --ds-brand-soft: #ece6ff;
   --ds-on-brand: #ffffff;
 
   /* Estados (sempre com rótulo ou ícone, nunca só cor) */
-  --ds-success: #23765a;  --ds-success-soft: #e6f4ed;
-  --ds-warning: #8c611d;  --ds-warning-soft: #fbf1de;
-  --ds-danger: #b83c55;   --ds-danger-soft: #fce9ee;
+  --ds-success: #1d7a52;  --ds-success-soft: #e3f3ea;
+  --ds-warning: #8a5a00;  --ds-warning-soft: #fbf0dc;
+  --ds-danger: #c2362b;   --ds-danger-soft: #fde8e4;
+
+  /* Identidade Ultravioleta: palco escuro da marca (landing e capas), igual nos dois temas */
+  --ds-stage: #0b0b0e;
+  --ds-stage-2: #16161c;
+  --ds-stage-line: #2a2a33;
+  --ds-stage-ink: #f4f4f6;
+  --ds-stage-dim: #a3a3ae;
+  --ds-uv: #6e3bff;
+  --ds-uv-bright: #9b7bff;
+  --ds-heat: #ff5a3c;
+  --ds-font-display: 'Archivo', 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --ds-scrim: rgba(31, 20, 48, .55);
-  --ds-focus: #7450bd;
+  --ds-focus: #5b2be0;
   --ds-paper: #fffefa; /* fundo das ilustrações em tinta; igual nos dois temas */
 
   /* Tipografia */
@@ -74,24 +85,24 @@
 /* Escuro: [data-theme="dark"] força; sem atributo, segue a preferência do sistema (bloco seguinte). */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ds-bg: #100d1a;
-  --ds-surface: #191429;
-  --ds-surface-2: #231c38;
-  --ds-line: #352b50;
-  --ds-line-strong: #61517f;
-  --ds-text: #f0edfa;
-  --ds-text-dim: #b2aac7;
-  --ds-text-faint: #a197b7;
-  --ds-brand: #8f73ee;
-  --ds-brand-deep: #b6a1ff;
-  --ds-brand-ink: #d6caff;
-  --ds-brand-soft: rgba(143, 115, 238, .18);
-  --ds-on-brand: #120d22;
+  --ds-bg: #0b0b0e;
+  --ds-surface: #141419;
+  --ds-surface-2: #1c1c23;
+  --ds-line: #2a2a33;
+  --ds-line-strong: #4a4a57;
+  --ds-text: #f4f4f6;
+  --ds-text-dim: #a3a3ae;
+  --ds-text-faint: #8e8e9a;
+  --ds-brand: #7b4dff;
+  --ds-brand-deep: #b39cff;
+  --ds-brand-ink: #d4c8ff;
+  --ds-brand-soft: rgba(123, 77, 255, .18);
+  --ds-on-brand: #ffffff;
   --ds-success: #3ecf8e;  --ds-success-soft: rgba(62, 207, 142, .14);
   --ds-warning: #f5b942;  --ds-warning-soft: rgba(245, 185, 66, .14);
   --ds-danger: #f0616d;   --ds-danger-soft: rgba(240, 97, 109, .14);
-  --ds-scrim: rgba(8, 5, 17, .76);
-  --ds-focus: #b6a1ff;
+  --ds-scrim: rgba(5, 5, 8, .78);
+  --ds-focus: #b39cff;
   --ds-shadow-sm: none;
   --ds-shadow-md: 0 12px 36px rgba(0, 0, 0, .28);
   --ds-shadow-lg: 0 24px 60px rgba(0, 0, 0, .5);
@@ -100,24 +111,24 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --ds-bg: #100d1a;
-    --ds-surface: #191429;
-    --ds-surface-2: #231c38;
-    --ds-line: #352b50;
-    --ds-line-strong: #61517f;
-    --ds-text: #f0edfa;
-    --ds-text-dim: #b2aac7;
-    --ds-text-faint: #a197b7;
-    --ds-brand: #8f73ee;
-    --ds-brand-deep: #b6a1ff;
-    --ds-brand-ink: #d6caff;
-    --ds-brand-soft: rgba(143, 115, 238, .18);
-    --ds-on-brand: #120d22;
+    --ds-bg: #0b0b0e;
+    --ds-surface: #141419;
+    --ds-surface-2: #1c1c23;
+    --ds-line: #2a2a33;
+    --ds-line-strong: #4a4a57;
+    --ds-text: #f4f4f6;
+    --ds-text-dim: #a3a3ae;
+    --ds-text-faint: #8e8e9a;
+    --ds-brand: #7b4dff;
+    --ds-brand-deep: #b39cff;
+    --ds-brand-ink: #d4c8ff;
+    --ds-brand-soft: rgba(123, 77, 255, .18);
+    --ds-on-brand: #ffffff;
     --ds-success: #3ecf8e;  --ds-success-soft: rgba(62, 207, 142, .14);
     --ds-warning: #f5b942;  --ds-warning-soft: rgba(245, 185, 66, .14);
     --ds-danger: #f0616d;   --ds-danger-soft: rgba(240, 97, 109, .14);
-    --ds-scrim: rgba(8, 5, 17, .76);
-    --ds-focus: #b6a1ff;
+    --ds-scrim: rgba(5, 5, 8, .78);
+    --ds-focus: #b39cff;
     --ds-shadow-sm: none;
     --ds-shadow-md: 0 12px 36px rgba(0, 0, 0, .28);
     --ds-shadow-lg: 0 24px 60px rgba(0, 0, 0, .5);

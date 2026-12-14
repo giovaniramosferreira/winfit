@@ -3,7 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useStore } from '../lib/store'
 import { byId, MUSCLE_LABEL } from '../data/exercises'
 import { sessionsThisWeek, startOfWeek } from '../lib/helpers'
-import { fmtKg } from '../lib/progression'
+import { fmtKg, lastPerformance, suggestFor } from '../lib/progression'
+import { policyFor } from '../lib/progressionPolicyStore'
+import ExerciseThumb from '../components/ExerciseThumb'
+import CountUp from '../components/CountUp'
+import type { PlanExercise } from '../types'
 import { homeWorkout } from '../lib/homeWorkout'
 import { startTraining, type TrainingMode } from '../data/sessionModules'
 import Icon from '../components/Icon'
@@ -47,9 +51,26 @@ export default function Training({ mode = 'gym' }: { mode?: TrainingMode }) {
     else if (result === 'unavailable') setUnavailable(true)
     else nav('/player')
   }
-  const toc = active ? active.exercises.map(e => ({ id:e.planExerciseId, exerciseId:e.exerciseId, sets:e.sets, repMin:e.repMin, repMax:e.repMax })) : day.exercises
+  const toc = useMemo(() => active ? active.exercises.map(e => ({ id:e.planExerciseId, exerciseId:e.exerciseId, sets:e.sets, repMin:e.repMin, repMax:e.repMax })) : day.exercises,[active,day])
   const origin = active ? active.source === 'home' ? 'Calistenia' : 'Academia' : mode === 'home' ? 'Calistenia' : 'Academia'
   const lastPR = mode === 'gym' ? prs[0] : null
+  const preview = useMemo(() => {
+    const rows = toc.flatMap(pe => {
+      const ex = byId.get(pe.exerciseId); if (!ex) return []
+      const sug = suggestFor({ ...pe, restSec: 0, optional: false } as unknown as PlanExercise, ex, sessions, { policy: policyFor(ex.id) })
+      const prev = lastPerformance(ex.id, sessions)
+      const timed = isTimedExercise(ex.id)
+      const external = ex.loadType === 'external'
+      const prevBest = prev?.length ? external ? fmtKg(Math.max(...prev.map(l => l.weight))) : `${Math.max(...prev.map(l => l.reps))}${timed ? ' s' : ' reps'}` : null
+      const target = sug.weight === null ? 'Calibrar' : external && sug.weight > 0 ? fmtKg(sug.weight) : `${sug.targetReps}${timed ? ' s' : ' reps'}`
+      const last = sug.weight === null ? 'primeira vez' : sug.isIncrease && prevBest ? `antes ${prevBest}` : prevBest ? 'repetir' : ''
+      const done = !!active && active.logs.filter(l => l.planExerciseId === pe.id).length >= pe.sets
+      const volume = external && sug.weight ? sug.weight * sug.targetReps * pe.sets : 0
+      return [{ pe, ex, target, last, increase: sug.isIncrease, done, volume }]
+    })
+    const muscles = [...new Set(rows.map(r => MUSCLE_LABEL[r.ex.primary]))]
+    return { rows, muscles, sets: rows.reduce((n,r) => n + r.pe.sets, 0), volume: Math.round(rows.reduce((n,r) => n + r.volume, 0)) }
+  },[toc,sessions,active])
   const title = active ? active.dayLabel : day.label.replace(/^Em casa · /, '')
   return <div className="page training-page">
     <h1 className="sr-only">Treinar</h1>
@@ -57,14 +78,27 @@ export default function Training({ mode = 'gym' }: { mode?: TrainingMode }) {
       <Link to="/training" aria-current={mode === 'gym' ? 'page' : undefined}>Academia</Link>
       <Link to="/calisthenics" aria-current={mode === 'home' ? 'page' : undefined}>Calistenia</Link>
     </nav>
-    <section className="hero-card training-session">
-      <div className="eyebrow accent">{active ? `${origin} em andamento` : 'Próximo treino'}</div>
-      <h2 className="train-title">{title}</h2>
-      <p className="train-meta num">{active ? `${active.logs.length} séries feitas` : `${day.exercises.length} exercícios · ~${day.estMin} min`}</p>
-      <ol className="train-list">{toc.map((pe,i) => {
-        const ex = byId.get(pe.exerciseId); if (!ex) return null
-        return <li key={pe.id}><Link to={`/exercise/${ex.id}`}>
-          <span className="train-n num">{i + 1}</span><span className="train-t">{ex.name}<small>{MUSCLE_LABEL[ex.primary]}</small></span><span className="train-m num">{pe.sets}×{pe.repMin}–{pe.repMax}{isTimedExercise(ex.id) ? ' s' : ''}</span>
+    <section className="hero-card training-session wf-preview" aria-labelledby="preview-title">
+      <div className="wf-cover">
+        <p className="wf-cover-kicker">{active ? `${origin} em andamento` : `Próximo treino · ${origin}`}</p>
+        <h2 id="preview-title" className="train-title">{title}</h2>
+        <dl className="wf-stats">
+          {active
+            ? <div><dt>séries feitas</dt><dd className="num"><CountUp value={active.logs.length} /></dd></div>
+            : <div><dt>min</dt><dd className="num">~<CountUp value={day.estMin} /></dd></div>}
+          <div><dt>séries</dt><dd className="num"><CountUp value={preview.sets} /></dd></div>
+          {preview.volume > 0
+            ? <div><dt>volume previsto</dt><dd className="num">{preview.volume >= 1000 ? <><CountUp value={preview.volume / 1000} decimals={1} />t</> : <><CountUp value={preview.volume} />kg</>}</dd></div>
+            : <div><dt>exercícios</dt><dd className="num"><CountUp value={preview.rows.length} /></dd></div>}
+        </dl>
+      </div>
+      {preview.muscles.length > 0 && <ul className="wf-muscles" aria-label="Músculos do dia">{preview.muscles.map((m,i) => <li key={m} className={i < 2 ? 'hot' : undefined}>{m}</li>)}</ul>}
+      <ol className="train-list wf-stagger">{preview.rows.map((row,i) => {
+        const { pe, ex, target, last, increase, done } = row
+        return <li key={pe.id} style={{ ['--i' as string]: i }} className={done ? 'is-done' : undefined}><Link to={`/exercise/${ex.id}`}>
+          <ExerciseThumb exerciseId={ex.id} size={48} />
+          <span className="train-t">{ex.name}<small>{MUSCLE_LABEL[ex.primary]} · <span className="num">{pe.sets}×{pe.repMin}–{pe.repMax}{isTimedExercise(ex.id) ? ' s' : ''}</span></small></span>
+          <span className="wf-load num">{done ? <b>Feito</b> : target}<small className={increase ? 'up' : undefined}>{done ? `${pe.sets} séries` : last}</small></span>
         </Link></li>
       })}</ol>
       {active || day.exercises.length ? <button className="btn btn-primary train-cta" onClick={() => start()}><Icon name="play" />{active ? 'Retomar treino' : 'Começar treino'}</button> : <p className="note">Nenhum exercício sem equipamento combina com suas limitações.</p>}

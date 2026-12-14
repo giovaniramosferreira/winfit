@@ -89,6 +89,6 @@ function Ring({ value, goal }: { value: number; goal: number }) {
   const r = 15, c = 2 * Math.PI * r, p = Math.min(1, goal ? value / goal : 0)
   return <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
     <circle cx="18" cy="18" r={r} fill="none" stroke="currentColor" strokeOpacity=".25" strokeWidth="4" />
-    <circle cx="18" cy="18" r={r} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeDasharray={`${c * p} ${c}`} transform="rotate(-90 18 18)" />
+    <circle cx="18" cy="18" r={r} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" className="wf-ring" strokeDasharray={`${c * p} ${c}`} transform="rotate(-90 18 18)" />
   </svg>
 }
