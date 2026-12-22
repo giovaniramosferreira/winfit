@@ -11,6 +11,9 @@ import DataControls from '../components/DataControls'
 import { applicationSnapshot, downloadBackup, resetApplicationData } from '../lib/applicationBackup'
 import { useAuth } from '../components/AuthProvider'
 import { privacy } from '../lib/privacy'
+import DeleteAccount from '../components/DeleteAccount'
+import { isBillingEnabled, money, OFFER } from '../lib/billing'
+import { useGate } from '../lib/useGate'
 import PageTop from '../components/PageTop'
 import Icon from '../components/Icon'
 import { Sheet, confirmDialog } from '../components/ui'
@@ -40,6 +43,7 @@ export default function Profile() {
   const [goal, setGoal] = useState(profile.goal)
   const [equip, setEquip] = useState<Equipment[]>(profile.equipment)
   const [showPlan, setShowPlan] = useState(false)
+  const gate = useGate()
 
   const doExport = () => {
     try { downloadBackup(applicationSnapshot()); setDataError('') }
@@ -98,13 +102,18 @@ export default function Profile() {
       </section>
 
       <h2 className="hub-section">Ajustes</h2>
+      {isBillingEnabled && <button className="hub-row settings-row" style={{ marginTop: 0, marginBottom: 12, width: '100%' }} onClick={() => nav('/assinatura')}>
+        <span className="hub-row-icon"><Icon name="check" /></span>
+        <span className="hub-row-copy"><b>Assinatura</b><small>{gate.subscribed ? 'Acesso liberado' : gate.freeLeft > 0 ? `${gate.freeLeft} de ${OFFER.freeWorkouts} treinos grátis restantes` : `${money(OFFER.priceCents)} por mês`}</small></span>
+        <Icon name="chevron" />
+      </button>}
       <button className="hub-row settings-row" style={{ marginTop: 0, width: '100%' }} onClick={() => setWatchModal(true)}>
         <span className="hub-row-icon"><Icon name="timer" /></span>
         <span className="hub-row-copy"><b>Apple Watch</b><small>Registrar séries pelo relógio</small></span>
         <Icon name="chevron" />
       </button>
       <div style={{ marginTop: 12 }}><InstallCard variant="settings" /></div>
-      <div style={{ marginTop: 12 }}><AccountCard /></div>
+      <div style={{ marginTop: 12 }}><AccountCard /><DeleteAccount /></div>
 
       <details className="card more-card" style={{ marginTop: 12 }}>
         <summary>Dados e backup</summary>

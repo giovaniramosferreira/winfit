@@ -99,9 +99,8 @@ function sessionFromDay(plan: Plan, dayId: string): Session | null {
 function generateWatchToken(): string {
   const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'
   let token = 'WF-'
-  for (let i = 0; i < 4; i++) {
-    token += chars[Math.floor(Math.random() * chars.length)]
-  }
+  // O código dá acesso ao treino no relay: 12 caracteres aleatórios (60 bits) não se adivinham por tentativa.
+  for (const byte of crypto.getRandomValues(new Uint8Array(12))) token += chars[byte % chars.length]
   return token
 }
 

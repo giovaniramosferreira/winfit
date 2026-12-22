@@ -10,7 +10,7 @@ const suites = [
   'test-pelvic-timer.ts', 'test-pelvic-store.ts', 'test-circuit.ts', 'test-session-modules.tsx',
   'test-routine.ts', 'test-session-history.ts', 'test-session-duration.ts', 'test-bodyweight-progress.ts',
   'test-design-tokens.ts', 'test-no-raw-colors.ts', 'test-ui-components.tsx', 'test-sheet.tsx', 'test-assistant-context.ts', 'test-nutrition.cjs', 'test-meal-analysis.cjs', 'test-assistant-api.cjs',
-  'test-goals.ts', 'test-ai-estimate.ts', 'test-training-logic.ts', 'test-two-device-sync.ts', 'test-extras.ts', 'test-body-store.ts',
+  'test-goals.ts', 'test-ai-estimate.ts', 'test-training-logic.ts', 'test-two-device-sync.ts', 'test-extras.ts', 'test-body-store.ts', 'test-billing.ts',
 ]
 let failures = 0
 for (const suite of suites) {

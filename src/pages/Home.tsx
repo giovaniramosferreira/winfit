@@ -34,6 +34,7 @@ export default function Home() {
   const go = () => {
     const result = startTraining(active?.source === 'home' || (!active && homeOnly) ? 'home' : 'gym', active ? undefined : next?.id)
     if (result === 'expired') setExpired(true)
+    else if (result === 'locked') nav('/assinatura')
     else if (result !== 'unavailable') nav('/player')
   }
 

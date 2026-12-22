@@ -1,0 +1,31 @@
+/* WinFit — assinatura e páginas legais. */
+.sub-offer { background: var(--ds-stage); color: var(--ds-stage-ink); border-radius: 24px; padding: 22px 20px; margin-top: 12px; }
+.sub-free { margin: 0 0 8px; font-size: 14px; color: var(--ds-stage-dim); }
+.product-shell .sub-offer h2 { font-family: var(--ds-font-display); font-stretch: 118%; font-weight: 900; font-size: 28px; line-height: 1.02; color: var(--ds-stage-ink); text-wrap: balance; }
+.sub-price { margin: 18px 0 16px; font-size: 16px; color: var(--ds-stage-dim); }
+.sub-price b { font: 600 40px/1 var(--ds-font-data); letter-spacing: -.03em; color: var(--ds-stage-ink); margin-right: 6px; }
+.sub-list { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--ds-stage-line); display: grid; gap: 10px; }
+.sub-list li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }
+.sub-list .icon { flex: none; margin-top: 1px; color: var(--ds-uv-bright); }
+.sub-form { display: grid; gap: 14px; }
+.sub-form > p { margin: 0; }
+.sub-agree { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; font-size: 15px; line-height: 1.45; }
+.sub-agree input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--ds-brand); }
+.sub-agree a, .seller-info a, .legal-page section a { color: var(--ds-brand-deep); text-decoration: underline; text-underline-offset: 2px; }
+.sub-always { margin: 24px 2px 0; }
+.sub-always h2 { font-size: 16px; }
+.sub-always ul { margin: 8px 0 0; padding-left: 18px; color: var(--ds-text-dim); font-size: 15px; line-height: 1.6; }
+.sub-status .kv { margin-top: 10px; }
+.subscription-page .alert { margin-top: 12px; }
+.seller-info { margin: 28px 2px 0; padding-top: 16px; border-top: 1px solid var(--ds-line); font-style: normal; font-size: 13px; line-height: 1.5; color: var(--ds-text-dim); overflow-wrap: anywhere; }
+.seller-info p { margin: 0; }
+.seller-info a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 18px; }
+.legal-page section { margin-top: 24px; max-width: 68ch; }
+.legal-page section h2 { font-size: 19px; margin-bottom: 6px; }
+.legal-page section p, .legal-page section li { font-size: 16px; line-height: 1.6; }
+.legal-page section p + p { margin-top: 10px; }
+.legal-page section ul { padding-left: 20px; display: grid; gap: 8px; }
+.landing .seller-info { width: 100%; margin: 0; border-color: var(--line, var(--ds-stage-line)); color: var(--dim); }
+.landing .seller-info a { color: var(--ink); }
+.landing-price { margin-top: 12px; font-size: 15px; color: var(--dim); }
+.login-screen .card form { background: none; border: 0; padding: 0; box-shadow: none; }

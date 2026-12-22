@@ -24,6 +24,10 @@ import Assistant from './pages/Assistant'
 import Tools from './pages/Tools'
 import More from './pages/More'
 import SessionDetail from './pages/SessionDetail'
+import Subscription from './pages/Subscription'
+import Legal from './pages/Legal'
+import BillingWatcher from './components/BillingWatcher'
+import './billing.css'
 import WorkoutStorageNotice from './components/WorkoutStorageNotice'
 import { lazy, Suspense } from 'react'
 const DesignSystem = lazy(() => import('./pages/DesignSystem'))
@@ -42,6 +46,7 @@ export default function App() {
   return (
     <AuthProvider><div className={`app-shell${isLanding ? ' wide' : ' product-shell'}${loc.pathname === '/home' ? ' home-shell' : ''}${hasActiveSession ? ' with-active-session' : ''}`}>
       <PwaToasts />
+      <BillingWatcher />
       <WorkoutStorageNotice />
       <Routes>
         <Route path="/" element={<Landing />} />
@@ -65,6 +70,9 @@ export default function App() {
         <Route path="/more" element={onboarded ? <More /> : <Navigate to="/" replace />} />
         <Route path="/library" element={onboarded ? <Library /> : <Navigate to="/" replace />} />
         <Route path="/profile" element={onboarded ? <Profile /> : <Navigate to="/" replace />} />
+        <Route path="/assinatura" element={<Subscription />} />
+        <Route path="/termos" element={<Legal doc="terms" />} />
+        <Route path="/privacidade" element={<Legal doc="privacy" />} />
         {import.meta.env.DEV && <Route path="/design" element={<Suspense fallback={null}><DesignSystem /></Suspense>} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
