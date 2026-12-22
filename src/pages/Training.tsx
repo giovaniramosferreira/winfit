@@ -48,6 +48,7 @@ export default function Training({ mode = 'gym' }: { mode?: TrainingMode }) {
   const start = (dayId = day.id) => {
     const result = startTraining(mode,dayId)
     if (result === 'expired') { setExpired(true); setPickDay(false) }
+    else if (result === 'locked') nav('/assinatura')
     else if (result === 'unavailable') setUnavailable(true)
     else nav('/player')
   }

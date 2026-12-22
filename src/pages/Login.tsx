@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../components/AuthProvider'
-import { sendMagicLink } from '../lib/auth'
+import { sendMagicLink, verifyEmailCode } from '../lib/auth'
+import { takeAfterLogin } from '../lib/billing'
 import { useStore } from '../lib/store'
 import GoogleSignInButton from '../components/GoogleSignInButton'
 
@@ -13,10 +14,11 @@ export default function Login() {
   const [message, setMessage] = useState('')
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
+  const [code, setCode] = useState('')
 
   // Já logado: a sincronização do AuthProvider traz o plano; sem plano, segue pro onboarding.
   useEffect(() => {
-    if (!loading && session?.user) nav(onboarded ? '/home' : '/onboarding', { replace: true })
+    if (!loading && session?.user) nav(takeAfterLogin() ?? (onboarded ? '/home' : '/onboarding'), { replace: true })
   }, [loading, session, onboarded, nav])
 
   const submit = async (e: React.FormEvent) => {
@@ -25,6 +27,14 @@ export default function Login() {
     try { await sendMagicLink(email); setSent(true) }
     catch (err) { setMessage(err instanceof Error ? err.message : 'Tente novamente.') }
     finally { setSending(false) }
+  }
+
+  const confirmCode = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setSending(true); setMessage('')
+    // Recarregar faz o AuthProvider abrir a sessão e conferir o backup pelo mesmo caminho do link.
+    try { await verifyEmailCode(email, code); window.location.reload() }
+    catch (err) { setMessage(err instanceof Error ? err.message : 'Tente novamente.'); setSending(false) }
   }
 
   return (
@@ -57,9 +67,15 @@ export default function Login() {
         <div className="card" style={{ marginTop: 24 }}>
           <h3>Confira seu e-mail</h3>
           <p className="small muted" style={{ marginTop: 6 }}>
-            Enviamos um link de acesso para <strong>{email}</strong>. Abra neste aparelho para entrar.
+            Enviamos um código para <strong>{email}</strong>. Digite-o aqui ou abra o link do e-mail neste aparelho.
           </p>
-          <button className="btn btn-quiet btn-sm" style={{ marginTop: 10 }} onClick={() => setSent(false)}>
+          <form onSubmit={(e) => void confirmCode(e)}>
+            <label className="field" htmlFor="login-code" style={{ marginTop: 14 }}>Código do e-mail</label>
+            <input id="login-code" className="input num" inputMode="numeric" autoComplete="one-time-code" required maxLength={12} value={code} onChange={(e) => setCode(e.target.value)} />
+            <button className="btn btn-primary" type="submit" style={{ marginTop: 12 }} disabled={code.trim().length < 6 || sending}>{sending ? 'Conferindo…' : 'Entrar'}</button>
+            {message && <p role="alert" className="small" style={{ marginTop: 8 }}>{message}</p>}
+          </form>
+          <button className="btn btn-quiet btn-sm" style={{ marginTop: 10 }} onClick={() => { setSent(false); setCode(''); setMessage('') }}>
             Usar outro e-mail
           </button>
         </div>

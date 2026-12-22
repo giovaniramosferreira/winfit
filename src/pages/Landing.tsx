@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../components/AuthProvider'
+import { isGoogleAuthConfigured } from '../lib/auth'
 import { useStore } from '../lib/store'
 import GoogleSignInButton, { GoogleMark } from '../components/GoogleSignInButton'
 import { EXERCISES } from '../data/exercises'
+import SellerInfo from '../components/SellerInfo'
+import { isBillingEnabled, money, OFFER } from '../lib/billing'
 import './landing.css'
 
 const headline = ['Cada', 'treino', 'sabe', 'quanto', 'você', 'vai', 'levantar.']
@@ -55,7 +58,7 @@ export default function Landing() {
         <Link to="/" className="wordmark" aria-label="WinFit início"><span className="wf-mark" aria-hidden="true">W</span>Win<em>Fit</em></Link>
         <div className="welcome-nav-links">
           <button className="welcome-how-link" onClick={() => document.getElementById('como-funciona')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Como funciona</button>
-          {(session?.user || configured) && <Link to={session?.user ? start : '/login'} className="welcome-nav-login">{!session?.user && <GoogleMark />}{session?.user ? 'Abrir meu app' : 'Entrar'}</Link>}
+          {(session?.user || configured) && <Link to={session?.user ? start : '/login'} className="welcome-nav-login">{!session?.user && isGoogleAuthConfigured && <GoogleMark />}{session?.user ? 'Abrir meu app' : 'Entrar'}</Link>}
         </div>
       </nav>
     </header>
@@ -70,6 +73,7 @@ export default function Landing() {
               <Link className="btn welcome-cta" to={start}>{cta}<span aria-hidden="true">→</span></Link>
               {!session?.user && <GoogleSignInButton />}
             </div>
+            {isBillingEnabled && <p className="landing-price">{OFFER.freeWorkouts} treinos grátis, sem cartão. Depois, {money(OFFER.priceCents)} por mês.</p>}
             <p className="welcome-no-account">Seus dados ficam no seu aparelho.</p>
           </div>
 
@@ -128,6 +132,7 @@ export default function Landing() {
     <footer className="landing-wrap welcome-footer">
       <Link to="/" className="wordmark"><span className="wf-mark" aria-hidden="true">W</span>Win<em>Fit</em></Link>
       <p className="welcome-footer-note">Conteúdo educativo. Não substitui orientação profissional.</p>
+      <SellerInfo />
     </footer>
   </div>
 }

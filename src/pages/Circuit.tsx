@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { canStartWorkout } from '../lib/useGate'
 import PageTop from '../components/PageTop'
 import Switch from '../components/Switch'
 import Icon from '../components/Icon'
@@ -16,6 +18,7 @@ const REASON_LABEL: Record<ModifyReason, string> = { level: 'iniciante', impact:
 
 export default function Circuit() {
   const s = useCircuitStore()
+  const nav = useNavigate()
   const limitations = useStore((st) => st.profile?.limitations ?? [])
   const [notice, setNotice] = useState('')
   const [finishedId, setFinishedId] = useState<string | null>(null)
@@ -79,6 +82,7 @@ export default function Circuit() {
     catch { setNotice('Som indisponível neste navegador. O contador e a vibração continuam funcionando.') }
   }
   const start = async () => {
+    if (!canStartWorkout()) { nav('/assinatura'); return }
     await unlockAudio()
     setFinishedId(null)
     if (!s.start(program.id, limitations)) setNotice('Não foi possível iniciar o circuito.')

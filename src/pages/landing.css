@@ -16,7 +16,7 @@
 .welcome-hero::before { content:''; position:absolute; inset:-30% -10% auto auto; width:70vw; max-width:900px; aspect-ratio:1; border-radius:50%; background:radial-gradient(closest-side,#6e3bff59,#6e3bff00); pointer-events:none; }
 .welcome-hero-grid { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(32px,5vw,72px); align-items:center; }
 .welcome h1 { font-family:var(--ds-font-display); font-stretch:125%; font-weight:900; text-transform:uppercase; font-size:clamp(40px,6.6vw,86px); line-height:.95; letter-spacing:-.015em; margin:0; }
-.welcome h1 .word { display:inline-block; animation:wl-word .7s var(--ds-ease) both; animation-delay:calc(var(--i) * 70ms + 80ms); }
+.welcome h1 .word { display:inline-block; white-space:pre; animation:wl-word .7s var(--ds-ease) both; animation-delay:calc(var(--i) * 70ms + 80ms); }
 .welcome h1 .word:nth-last-child(-n+2) { color:var(--ds-uv-bright); }
 .welcome-lead { font-size:clamp(17px,1.6vw,20px); line-height:1.55; color:var(--dim); max-width:34em; margin-top:24px; animation:wl-rise .7s .55s var(--ds-ease) both; }
 .welcome-actions { margin-top:30px; display:grid; gap:10px; max-width:360px; animation:wl-rise .7s .7s var(--ds-ease) both; }
