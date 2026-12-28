@@ -28,7 +28,7 @@ for (const [id,art] of animated) {
 }
 for (const [,art] of Object.entries(EXERCISE_ILLUSTRATIONS).filter(([,art])=>art.hold)) assert.equal(art.motion, undefined)
 console.log('All74 animated sprites have64frames; four holds stay static; hashes verified')
-const sharp = (await import('/Users/giovaniramosferreira/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp/dist/index.mjs')).default
+const sharp = (await import('sharp')).default
 for (const [id,art] of animated) {
   const info = await sharp(`public${art.sprite}`).metadata()
   assert.equal(info.width! % art.motion!.columns, 0, `${id}: partial column`)

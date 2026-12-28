@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup as render } from 'react-dom/server'
 const { SheetPanel, ConfirmContent } = await import('../src/components/ui')
@@ -39,7 +40,7 @@ assert.match(plain, /btn-primary"[^>]*data-autofocus=""[^>]*>Encerrar</)
 // Nenhum diálogo nativo restante no código do app.
 const files: string[] = []
 const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) walk(p); else if (/\.tsx?$/.test(p)) files.push(p) } }
-walk(new URL('../src/', import.meta.url).pathname)
+walk(fileURLToPath(new URL('../src/', import.meta.url)))
 const native = files.filter((f) => /(^|[^.\w])(window\.)?(confirm|alert|prompt)\(/.test(readFileSync(f, 'utf8').replace(/confirmEditor\(|confirmDialog\(|confirmOwner\(/g, '')))
 assert.deepEqual(native, [], `Use confirmDialog em vez de diálogos nativos: ${native.join(', ')}`)
 console.log('Sheet and ConfirmDialog: focus, stack, aria and no native dialogs OK')

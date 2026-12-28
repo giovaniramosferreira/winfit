@@ -1,4 +1,4 @@
-import sharp from '/Users/giovaniramosferreira/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp/dist/index.mjs'
+import sharp from 'sharp'
 import { createHash } from 'node:crypto'
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises'
 import { resolve, join, isAbsolute } from 'node:path'

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { StaticRouter } from 'react-router-dom/server'
+import { StaticRouter } from 'react-router-dom'
 import Routine from '../src/pages/Routine'
 import Nutrition from '../src/pages/Nutrition'
 import Pelvic from '../src/pages/Pelvic'

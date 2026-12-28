@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { basename } from 'node:path'
 import { test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -73,7 +74,8 @@ test('os atlas publicados correspondem às fontes e seleções da revisão visua
   assert.equal(reviews.length, 75)
   for (const review of reviews) {
     const metadata = JSON.parse(readFileSync(`docs/media/catalog/generated/${review.id}.json`, 'utf8'))
-    const sourceHash = createHash('sha256').update(readFileSync(metadata.sourcePath)).digest('hex')
+    // sourcePath guarda o caminho da máquina que gerou a arte; a fonte versionada fica em sources/.
+    const sourceHash = createHash('sha256').update(readFileSync(`docs/media/catalog/sources/${basename(metadata.sourcePath)}`)).digest('hex')
     assert.equal(sourceHash, review.sourceSha256, `Fonte mudou após revisão: ${review.id}`)
     assert.equal(packing[review.id].fileHash, sourceHash, `Atlas desatualizado: ${review.id}`)
     assert.equal(packing[review.id].metadataHash, createHash('sha256').update(JSON.stringify(metadata)).digest('hex'))
