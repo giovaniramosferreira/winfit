@@ -3,8 +3,11 @@ import { mkdtemp, mkdir, readFile, writeFile, stat, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import sharp from '/Users/giovaniramosferreira/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp/dist/index.mjs'
+import sharp from 'sharp'
 import { packCatalog } from './prepare-catalog-art.mjs'
+
+// No Windows o cache do sharp mantém os arquivos abertos e impede apagar a pasta temporária.
+sharp.cache(false)
 
 async function fixture(fn) {
   const root = await mkdtemp(join(tmpdir(), 'winfit-catalog-art-'))
